@@ -3,6 +3,7 @@
     $investment = $_POST['investment'];
     $interest_rate = $_POST['interest_rate'];
     $years = $_POST['years'];
+    $today = $_POST ['d-m-y'];
 
     // validate investment entry
     if ( empty($investment) ) {
@@ -17,7 +18,7 @@
         $error_message = 'Interest rate is a required field.'; }
     else if ( !is_numeric($interest_rate) )  {
         $error_message = 'Interest rate must be a valid number.'; }
-    else if ( $interest_rate <= 0 ) {
+    else if ( $interest_rate <=0 OR $interest_rate >15 ) {
         $error_message = 'Interest rate must be greater than zero.'; }
 
     // set error message to empty string if no invalid entries
